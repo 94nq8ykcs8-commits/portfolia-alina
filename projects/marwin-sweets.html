@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project 2: Sweets prices on Marwin.kz</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<p><a href="../index.html">&larr; Back to main page</a></p>
+<h1>Project 2: Sweets prices on Marwin.kz</h1>
+<p><em>Team project (course SDS 311, team Zopic). Team: Alina Yussupova, Dilnaz, Ulkhan, Daulet.</em></p>
+<dl>
+<dt>Question</dt><dd>What affects the price of sweets in an online supermarket? Do prices differ by city, delivery type or stock status, and can we predict a price from product features?</dd>
+<dt>Data</dt><dd>We scraped the sweets category of <a href="https://www.marwin.kz">Marwin.kz</a> on 25 April 2026. One row is one product in one city: 715 products × 14 cities = 10,000 rows and 14 columns (brand, subcategory, price in KZT, weight in grams, country, flavor, rating, stock, express delivery and others).</dd>
+<dt>Method</dt><dd>We removed duplicates, filled missing values (mean for weight, most common value for text columns) and created new features such as price per gram. We compared averages with t-tests. Then we predicted price with Linear Regression and a Random Forest, using an 80/20 train/test split.</dd>
+<dt>Main result</dt><dd>The typical price is about 1,450 KZT (median), and most products cost less than 2,300 KZT. Price does not differ significantly between express and non-express delivery (t-test, p = 0.80), and average prices are almost the same in all cities. Using weight, rating and delivery features, Linear Regression gets R² = 0.70, and Random Forest gets R² = 0.89 (MAE about 364 KZT). So price depends on non-linear combinations of features, not on one factor.</dd>
+</dl>
+<p><img src="../images/marwin-sweets.png" alt="Histogram of sweets prices in KZT: most listings cost under 2,300 KZT, the median is about 1,450 KZT"></p>
+<dl><dt>What I learned</dt><dd>A feature calculated from the target (price per gram) makes a model look perfect (R² = 1.00), so I removed it before the final results. Also, all products were in stock and we scraped one day only, so the stock t-test and the time trend could not show anything. Because the same product appears in many cities, the test score is probably a little too optimistic.</dd></dl>
+<h2>Code and data</h2>
+<ul>
+<li><a href="../notebooks/marwin-sweets.ipynb">Notebook (code)</a> – <a href="https://github.com/your-username/your-username.github.io/blob/main/notebooks/marwin-sweets.ipynb">view on GitHub</a></li>
+<li><a href="../data/zopic_dataset.csv">Data (CSV, 10,000 rows)</a></li>
+<li><a href="../docs/zopic_report.pdf">Team report (PDF)</a> · <a href="../docs/zopic_presentation.pdf">Presentation (PDF)</a> · <a href="../docs/zopic_dashboard.pbix">Power BI dashboard (.pbix)</a></li>
+</ul>
+</main></body></html>

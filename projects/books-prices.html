@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project 1: Book prices in Kazakhstan</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<p><a href="../index.html">&larr; Back to main page</a></p>
+<h1>Project 1: Book prices in Kazakhstan</h1>
+<dl>
+<dt>Question</dt><dd>Which features of a book (pages, language, genre, publisher, title) are related to its price in tenge (KZT)?</dd>
+<dt>Data</dt><dd>I scraped the books section of <a href="https://www.marwin.kz/books/">marwin.kz</a> with my own scraper. One row is one book: 5,200 rows. The raw file has 9 columns and the cleaned file has 14 (title, price in KZT, language, genre, publisher, ISBN, pages and new features such as price per page).</dd>
+<dt>Method</dt><dd>I cleaned the data (duplicates, numbers, missing values, extreme prices) and made 14 charts. Then I predicted price with linear regression and random forest on a test set of books the model had not seen. As a bonus I counted words in titles (NLP) and built a Streamlit dashboard.</dd>
+<dt>Main result</dt><dd>The median book costs about 5,190 KZT. More pages usually means a higher price, but the link is moderate (correlation about 0.31). English books cost more on average than Russian or Kazakh books. Linear regression explains about 57% of price differences (R² = 0.57, average error about 1,770 KZT); random forest is slightly worse (R² = 0.53).</dd>
+</dl>
+<p><img src="../images/books-price-vs-pages.png" alt="Scatter plot of book price in KZT against number of pages: price rises slowly with pages, with a lot of spread"></p>
+<dl><dt>What I learned</dt><dd>Real scraped data is messy, and cleaning took more effort than modelling. A simple model can be as good as a complex one when the features are limited. Prices were capped at the upper outlier limit, so the most expensive books look cheaper than they are.</dd></dl>
+<h2>Code and data</h2>
+<ul>
+<li><a href="https://github.com/your-username/marvin-books-analysis">Full code on GitHub</a> (scraper, cleaning, EDA, charts, ML, NLP, dashboard)</li>
+<li><a href="../data/books_cleaned.csv">Cleaned data (CSV, 5,200 rows)</a></li>
+</ul>
+</main></body></html>

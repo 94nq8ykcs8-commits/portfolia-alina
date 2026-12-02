@@ -1,0 +1,87 @@
+-- Sample Data for FIDE Chess Database
+
+INSERT INTO FIDE (FIDE_country) VALUES 
+    ('NOR'), 
+    ('RUS'), 
+    ('KAZ'), 
+    ('USA'), 
+    ('IND'), 
+    ('ARM'),
+    ('NED');
+
+INSERT INTO Players (players_id, name, country, ELO) VALUES
+    (1, 'Magnus Carlsen', 'NOR', 2830),
+    (2, 'Ian Nepomniachtchi', 'RUS', 2770),
+    (3, 'Rustem Alipov', 'KAZ', 2550),
+    (4, 'Fabiano Caruana', 'USA', 2800),
+    (5, 'Hikaru Nakamura', 'USA', 2785),
+    (6, 'Praggnanandhaa', 'IND', 2740),
+    (7, 'Levon Aronian', 'ARM', 2725),
+    (8, 'Ding Liren', 'CHN', 2780),
+    (9, 'Anish Giri', 'NED', 2760),
+    (10, 'Wesley So', 'USA', 2755),
+    (11, 'Alireza Firouzja', 'FRA', 2750),
+    (12, 'Nodirbek Abdusattorov', 'UZB', 2735),
+    (13, 'Arjun Erigaisi', 'IND', 2720),
+    (14, 'Gukesh Dommaraju', 'IND', 2715),
+    (15, 'Shakhriyar Mamedyarov', 'AZE', 2745);
+
+INSERT INTO Tournament (tournament_name, start_date, end_date, FIDE_country) VALUES
+    ('Almaty Open 2026', '2026-03-20', '2026-03-29', 'KAZ'),
+    ('Moscow Blitz 2026', '2026-03-15', '2026-03-15', 'RUS'),
+    ('Tata Steel 2026', '2026-01-15', '2026-01-26', 'NED'),
+    ('Norway Chess 2026', '2026-05-25', '2026-06-06', 'NOR');
+
+INSERT INTO Game (game_id, tournament_name, game_date, result) VALUES
+    (1, 'Almaty Open 2026', '2026-03-20', '1-0'),
+    (2, 'Almaty Open 2026', '2026-03-20', '1/2-1/2'),
+    (3, 'Almaty Open 2026', '2026-03-20', '0-1'),
+    (4, 'Almaty Open 2026', '2026-03-20', '1-0'),
+    (5, 'Almaty Open 2026', '2026-03-20', '1/2-1/2'),
+    (6, 'Almaty Open 2026', '2026-03-21', '1-0'),
+    (7, 'Almaty Open 2026', '2026-03-21', '1/2-1/2'),
+    (8, 'Almaty Open 2026', '2026-03-21', '1-0'),
+    (9, 'Almaty Open 2026', '2026-03-21', '0-1'),
+    (10, 'Almaty Open 2026', '2026-03-21', '1/2-1/2'),
+    (11, 'Almaty Open 2026', '2026-03-22', '1/2-1/2'),
+    (12, 'Almaty Open 2026', '2026-03-22', '1-0'),
+    (13, 'Almaty Open 2026', '2026-03-22', '0-1'),
+    (14, 'Almaty Open 2026', '2026-03-22', '1-0'),
+    (15, 'Almaty Open 2026', '2026-03-22', '1/2-1/2'),
+    (16, 'Almaty Open 2026', '2026-03-23', '1-0'),
+    (17, 'Almaty Open 2026', '2026-03-23', '1/2-1/2'),
+    (18, 'Almaty Open 2026', '2026-03-23', '1-0'),
+    (19, 'Almaty Open 2026', '2026-03-23', '1/2-1/2'),
+    (20, 'Almaty Open 2026', '2026-03-23', '0-1'),
+    (21, 'Moscow Blitz 2026', '2026-03-15', '1-0'),
+    (22, 'Moscow Blitz 2026', '2026-03-15', '0-1'),
+    (23, 'Tata Steel 2026', '2026-01-20', '1/2-1/2'),
+    (24, 'Norway Chess 2026', '2026-05-25', '1-0'),
+    (25, 'Norway Chess 2026', '2026-05-25', '0-1');
+
+INSERT INTO Play (game_id, white_player_id, black_player_id, elo_change_white, elo_change_black) VALUES
+    (1, 1, 3, 5, -5),
+    (2, 3, 5, 0, 0),
+    (3, 2, 4, -8, 8),
+    (4, 7, 9, 6, -6),
+    (5, 6, 11, 0, 0),
+    (6, 3, 2, 10, -10),
+    (7, 1, 7, 3, -3),
+    (8, 4, 6, 0, 0),
+    (9, 5, 12, 4, -4),
+    (10, 9, 13, -7, 7),
+    (11, 1, 4, 0, 0),
+    (12, 3, 7, 8, -8),
+    (13, 2, 5, 6, -6),
+    (14, 6, 14, 5, -5),
+    (15, 11, 15, -9, 9),
+    (16, 1, 2, 7, -7),
+    (17, 3, 6, 0, 0),
+    (18, 4, 11, 5, -5),
+    (19, 5, 15, 0, 0),
+    (20, 7, 12, -6, 6),
+    (21, 8, 10, 4, -4),
+    (22, 1, 9, 6, -6),
+    (23, 2, 13, 0, 0),
+    (24, 3, 14, 3, -3),
+    (25, 5, 15, -2, 2);

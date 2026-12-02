@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project 3: FIDE chess database</title><link rel="stylesheet" href="../style.css"></head>
+<body><main>
+<p><a href="../index.html">&larr; Back to main page</a></p>
+<h1>Project 3: FIDE chess rating and tournament database</h1>
+<dl>
+<dt>Question</dt><dd>How can we store chess players, federations, tournaments, games and rating (ELO) changes in a relational database, and answer questions such as who played whom and how many games each player played?</dd>
+<dt>Data</dt><dd>A small sample database entered by hand: 15 players, 6 federations, 4 international tournaments (for example Almaty Open 2026) and 25 games with results (1-0, 0-1, 1/2-1/2) and rating changes. One row in the main table is one game between a white and a black player.</dd>
+<dt>Method</dt><dd>I drew an ER diagram and turned it into 5 SQL tables (FIDE, Players, Tournament, Game, Play) with primary and foreign keys. Then I wrote SQL queries with joins, a subquery with UNION and GROUP BY to answer the questions.</dd>
+<dt>Main result</dt><dd>The database loads without errors in SQLite and the queries work: Query 1 lists all 25 games with player names, Query 2 finds the 5 opponents of Magnus Carlsen, and Query 3 ranks all 15 players by games played (the top player has 6 games). In every game the two rating changes add up to zero, as in a real zero-sum ELO system.</dd>
+</dl>
+<p><img src="../images/fide-games-per-player.png" alt="Bar chart of the number of games per player in the sample database; the top player has 6 games"></p>
+<dl><dt>What I learned</dt><dd>A good schema makes questions easy to answer with a few joins. Linking two players to one game needs its own table (Play) with two foreign keys. The data set is small, so the results show that the design works, not real chess statistics.</dd></dl>
+<h2>Code and data</h2>
+<ul>
+<li><a href="../code/fide-chess/schema.sql">schema.sql</a> · <a href="../code/fide-chess/seed_data.sql">seed_data.sql</a> · <a href="../code/fide-chess/queries.sql">queries.sql</a></li>
+<li><a href="../docs/fide_database_report.pdf">Project report with ER diagram (PDF)</a></li>
+</ul>
+<p>Team project? Write your teammate's name here. Delete this line if not.</p>
+</main></body></html>
